@@ -14,11 +14,17 @@ jobs:
         run: bash -n plugins/character-reel/skills/character-reel/scripts/make-reel.sh && bash -n plugins/character-reel/skills/character-reel/scripts/engine/mix.sh
       - name: JSON manifests and example parse
         run: for f in .claude-plugin/marketplace.json plugins/character-reel/.claude-plugin/plugin.json plugins/character-reel/skills/character-reel/examples/ep01-wrap/*.json; do python -m json.tool "$f" > /dev/null; done
+      - name: SKILL.md frontmatter is valid YAML
+        run: |
+          pip install pyyaml
+          python -c "import yaml; d = yaml.safe_load(open('plugins/character-reel/skills/character-reel/SKILL.md').read().split('---')[1]); assert d['name'] == 'character-reel' and d['description']"
+      - name: Plugin version is the newest changelog entry
+        run: test "$(python -c "import json; print(json.load(open('plugins/character-reel/.claude-plugin/plugin.json'))['version'])")" = "$(sed -n 's/^## \([0-9.]*\) .*/\1/p' CHANGELOG.md | head -1)"
       - name: No em dashes
         run: "! grep -rn $'\\u2014' --include=*.md --include=*.py --include=*.sh --include=*.html --include=*.js --include=*.mjs ."
       - name: Example timing re-anchors and gates (offline, no API key)
         run: |
-          pip install numpy soundfile faster-whisper
+          pip install -r plugins/character-reel/skills/character-reel/scripts/voice/requirements.txt
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
           S=plugins/character-reel/skills/character-reel
           mkdir -p /tmp/w/episodes && cp -R $S/examples/ep01-wrap /tmp/w/episodes/

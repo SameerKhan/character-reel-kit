@@ -32,7 +32,8 @@ try {
   browser = await chromium.launch({
     // system Chrome renders the fur shaders on the GPU; set CHROME_PATH, or leave it unset to use Playwright's Chromium
     ...(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}),
-    args: ['--use-angle=metal', '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'],
+    // Metal exists only on macOS; elsewhere Chrome picks its own graphics backend
+    args: [...(process.platform === 'darwin' ? ['--use-angle=metal'] : []), '--enable-gpu', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader'],
   });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('console', (m) => console.log('[page]', m.text()));

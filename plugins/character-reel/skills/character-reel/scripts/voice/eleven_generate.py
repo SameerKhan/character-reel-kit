@@ -1,8 +1,8 @@
 """Voice a whole two-hander in one ElevenLabs v3 text-to-dialogue call, so the two voices react to each other.
 
 usage: python eleven_generate.py <episode_dir>
-Reads <episode_dir>/dialogue.json ([["leo", "[gasps] Hey..."], ["switch", "..."], ...], one entry per script line, in
-order) and <episode_dir>/voices.json ({"leo": "<voice_id>", "switch": "<voice_id>"}). Writes dialogue.mp3 and
+Reads <episode_dir>/dialogue.json ([["human", "[gasps] Hey..."], ["switch", "..."], ...], one entry per script line, in
+order) and <episode_dir>/voices.json ({"human": "<voice_id>", "switch": "<voice_id>"}). Writes dialogue.mp3 and
 dialogue.timing.json (alignment + voice_segments) into the episode folder.
 
 The API key is read from the ELEVENLABS_API_KEY environment variable and never printed or written anywhere.

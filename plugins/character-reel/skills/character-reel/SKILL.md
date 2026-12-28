@@ -1,6 +1,6 @@
 ---
 name: character-reel
-description: Make a short two-character comedy reel (Instagram/TikTok, 9:16, under 60 s) in code: a mascot and a human in a 3D set, voiced by ElevenLabs v3 as one acted conversation (gasps, sighs, whispers, chuckles), with word-synced captions, a beat-cut camera plan, music under the voice, and scripted gates. Use when someone wants a brand mascot skit, a "Claude & Pixel" style AI-and-human reel, an animated two-hander, or to re-voice / re-render one of these reels; also when ElevenLabs dialogue timing looks off or captions drift.
+description: Make a short two-character comedy reel (Instagram/TikTok, 9:16, under 60 s) in code, with a mascot and a human in a 3D set, voiced by ElevenLabs v3 as one acted conversation (gasps, sighs, whispers, chuckles), with word-synced captions, a beat-cut camera plan, music under the voice, and scripted gates. Use when someone wants a brand mascot skit, a "Claude & Pixel" style AI-and-human reel, an animated two-hander, or to re-voice / re-render one of these reels; also when ElevenLabs dialogue timing looks off or captions drift.
 ---
 
 # Character reel

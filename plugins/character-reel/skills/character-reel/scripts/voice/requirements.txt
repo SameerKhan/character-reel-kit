@@ -1,3 +1,5 @@
 numpy
 soundfile
 faster-whisper
+# av 19 removed an option that faster-whisper 1.2.1 still uses: every run stops with a "metadata_errors" TypeError
+av<19
