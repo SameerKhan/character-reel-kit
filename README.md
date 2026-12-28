@@ -1,118 +1,104 @@
 # character-reel-kit
 
-**Make a short two-character comedy reel with Claude Code**: a mascot and a human in a 3D set, voiced as one acted
-conversation (gasps, sighs, whispers, laughs), with word-synced captions, a beat-cut camera, music under the voice,
-and scripted checks before anyone watches it.
+<p align="center">
+  <img src="media/readme-demo.gif" width="440" alt="A clip from the example reel. Switch, an orange furry mascot, says It's doing numbers, nine hundred likes. Leo, a low-poly man with a beard, says Our launch post got twelve. Switch asks, Twelve hundred? Leo says, Twelve likes.">
+</p>
 
-You write the scene. The `/character-reel` skill walks Claude through the story, the voice direction, the ElevenLabs
-take, the timing fixes, the render, the mix and the gates.
+Write a short funny scene for two characters, and Claude Code turns it into a finished vertical reel: acted voices, captions, camera cuts, music, all of it.
 
-## The example reel (voices: elevenlabs.io)
+That is Leo. He posted his lunch on a client's LinkedIn by mistake, and it did better than the launch. [Watch the whole minute](media/example-ep01-540p.mp4), with sound, you need the gasps and sighs!
 
-![Storyboard of the example reel](media/example-storyboard.jpg)
+## Install
 
-**[Watch the example (60 s, 540x960, MP4, 4 MB)](media/example-ep01-540p.mp4)** ·
-[full 1080x1920 version](https://github.com/SameerKhan/character-reel-kit/releases/latest) ·
-[poster frame](media/example-poster.jpg)
+You need [Claude Code](https://claude.com/claude-code). Type these in it, one at a time:
 
-*That's a wrap* (a dramatised scene; the people, posts and numbers in it are fictional): Leo, a social media manager, posted his lunch on a client's LinkedIn. Switch, the AI, tells him it
-is doing numbers (900 likes, against 12 on the launch post), explains why it worked (it went out at the account's
-best time to post), and Leo schedules tomorrow's launch for the same minute. He then goes to get lunch. Switch:
-"Don't post it." Leo: "Already scheduled. Same wrap."
+```text
+/plugin marketplace add SameerKhan/character-reel-kit
+/plugin install character-reel@character-reel-kit
+```
 
-The reel is Social Champ's: its brand, the Switch mascot, the screen captures and the characters are not covered by
-this repo's MIT licence (see [LICENSE](LICENSE)). **Audio: voices generated with [elevenlabs.io](https://elevenlabs.io)
-(Eleven v3, default voices "Liam" and "Jessica")**. The example audio was made on ElevenLabs' free plan, which carries
-no commercial licence: it is included only to demonstrate the kit and must not be reused, and any reel you publish for
-a business needs audio generated on a paid ElevenLabs plan.
+Then make Leo's reel on your own computer. It is free and needs no API key, because the voices are already in the repo:
 
-## Who Switch is
+```text
+/character-reel render the ep01-wrap example in ~/reels
+```
 
-Switch is the AI assistant inside [Social Champ](https://www.socialchamp.com), the social media management
-platform. In the reels it is the orange, furry mascot with glowing eyes. In the product it is a chat panel that is
-already connected to your channels, your published posts, your analytics, your inbox and your approval queue. You
-type a sentence and it does the job inside the product (drafting, rescheduling, approving, pausing an ad) instead of
-handing you text to paste somewhere else.
+Claude installs what is missing (Node 20+, `ffmpeg`, Python 3.11+, and a speech model of about 500 MB) and then renders for a few minutes. If you would rather type the commands yourself, they are in [the walkthrough](plugins/character-reel/skills/character-reel/references/walkthrough.md).
 
-What Switch does today:
+## Now write your own
 
-- **Writes from your own posts.** Drafts are style-matched to what the account actually published: punctuation and
-  capitalisation are measured from real posts and applied to the draft. Ask for three hooks (curiosity gap, bold
-  claim, specific story) and it recommends one; ask for a six-slide carousel and it lays out the hook-to-CTA arc
-  (generated slide artwork in your brand colours is in beta).
-- **Answers "what's working" in the chat.** Best-performing posts and why, charts inline, and the best time to post
-  from the account's own history (once it has at least five logged posts), not a generic chart. This is the one idea
-  the example reel turns on.
-- **Schedules and reschedules in one line.** "Move everything from Friday to next Monday." Bulk-schedules up to 50
-  posts with a preview first, across LinkedIn, Instagram, X, Facebook, TikTok, Threads, Reddit, YouTube and
-  Pinterest, and creates shareable calendar links for clients.
-- **Triages the inbox.** Pulls unread comments and DMs from your connected channels and drafts friendly, apologetic
-  or celebratory replies; empathetic, defusing and boundary-setting replies for harder situations are in beta.
-- **Handles team approvals (beta).** Shows what is pending and who is waiting, approves or rejects with a note, and
-  reminds approvers.
-- **Runs paid campaigns on Google and Meta.** Launch, adjust and pause campaigns from the chat, with a typed
-  confirmation before larger spends and one prompt that pauses every active campaign on your connected ad accounts.
-- **Listens.** Recent brand mentions and competitors' top posts, plus keyword alerts created from the chat on
-  Reddit, YouTube, LinkedIn, Bluesky, Facebook and Instagram (Facebook and LinkedIn alerts also need Pages picked in
-  the Listening screen; listening depends on the plan).
-- **Works with your own AI key.** Where the plan allows it, the account owner can connect their own Anthropic
-  (Claude), OpenAI or Google (Gemini) API key. Social Champ charges nothing extra (you pay your AI provider directly), and the usage that runs
-  on your key no longer counts against Switch's monthly limit.
+Leo and Switch belong to [Social Champ](https://www.socialchamp.com), so start with two characters of your own. Then give Claude the disaster, and who fixes it:
 
-Switch's own disclaimer, as shown in the app: *"Switch can get things wrong. Check anything before it goes out."*
+```text
+/character-reel replace Leo, Switch and the Social Champ branding with my own: [your two
+characters, your logo]. Then write a scene where [the disaster] and [who fixes it].
+```
 
-The reels in this kit follow one rule taken from that list: each episode shows **one** capability, and it solves the
-human's problem. Showing four capabilities in one reel was rejected as "too many features, the script gets lost".
+(The two characters live in [`switch.js`](plugins/character-reel/skills/character-reel/scripts/engine/switch.js) and [`man.js`](plugins/character-reel/skills/character-reel/scripts/engine/man.js), and the logo, the sign and the end card sit in the same folder.)
 
-## Why this exists
+New lines need new voices, and those come from [ElevenLabs](https://elevenlabs.io), so set `ELEVENLABS_API_KEY` in your environment first. A 24-line scene uses about 900 characters. The free plan is enough to play with, but it has no commercial licence, so you need a paid plan before you publish a reel for a business.
 
-The example took thirteen versions. Open-source voices were rejected three times ("the tone doesn't change", "all
-robotic", "the gasps sound fake"); ElevenLabs v3 dialogue was approved ("emotions are great"). Then the first
-ElevenLabs render had a clipped last line and captions a second late at the end. The cause was not the renderer:
-ElevenLabs' own timing data drifted by a second at one long sigh. The kit now re-anchors every line to where Whisper
-hears it, keeps every breath between lines, and fails the build if captions drift. Every rule in the skill names the
-failure that produced it. [Read the case study](plugins/character-reel/skills/character-reel/references/case-study.md).
+## How a reel gets made
 
-## Quick start
+```mermaid
+flowchart TD
+  A[The story, in plain text] --> B[Directions for the voices: gasps, sighs, whispers]
+  B --> C[Both characters voiced in one take]
+  C --> D[Every caption matched to the word you hear]
+  D --> E[3D set, camera cuts, music]
+  E --> F{Checks pass?}
+  F -- no --> D
+  F -- yes --> G[You watch it]
+```
 
-1. Install the plugin in Claude Code:
+It is all code, so if you change one line or one camera shot you can render again without starting over.
 
-   ```bash
-   /plugin marketplace add SameerKhan/character-reel-kit
-   /plugin install character-reel@character-reel-kit
-   ```
+## Thirteen versions of one lunch
 
-2. Install the tools (Node 20+, ffmpeg, Python 3.11+, Chrome recommended), then render the example without any API
-   key: **[walkthrough](plugins/character-reel/skills/character-reel/references/walkthrough.md)**.
+The example took thirteen versions in five days. The first ones used free voices, and the feedback was "the tone doesn't change", then "all robotic", then "the ones you did sound fake". What finally worked was sending the whole scene to ElevenLabs as one conversation, so the two voices react to each other.
 
-3. Ask Claude for a reel: "/character-reel a reel where Leo double-booked a client launch and Switch finds the
-   conflict". To voice new lines, set `ELEVENLABS_API_KEY` in your environment.
+And then the ending was cut off, and the captions were a second late! The note we got was that the subtitles were "slower to change", but the fault was further back. ElevenLabs' own timing had slipped by a second at one long sigh. So the kit now listens to the audio again, matches every line to what it hears, and stops if a caption is off by more than a quarter of a second.
 
-## What is inside
+There is a rule in the kit for each of these. [The case study](plugins/character-reel/skills/character-reel/references/case-study.md) has all thirteen.
 
-| Part | What it does |
-|---|---|
-| `SKILL.md` | the order of work and the hard rules |
-| `references/` | story format (with measured reference numbers), voice direction and casting, timing, camera and captions, QA gates, case study, walkthrough |
-| `scripts/make-reel.sh` | the whole pipeline with gates |
-| `scripts/voice/` | `eleven_generate.py` (one dialogue call), `eleven_episode.py` (re-anchor, tile, caption timing), `check_sync.py` (caption gate), `textalign.py`, `music.py` |
-| `scripts/engine/` | `desk.html` (shot planner, captions, facing cheats), `switch.js` (fur mascot), `man.js` (low-poly human), `set-desk.js`, `render.mjs` (headless Chrome, frame by frame), `mix.sh` (ducked music bed, -14 LUFS) |
-| `examples/ep01-wrap/` | the approved example: script, tagged dialogue, voice ids and the ElevenLabs output, so it renders offline |
+![Nine frames from the example reel, That's a wrap, from Leo asking about his lunch to his last line, Same wrap.](media/example-storyboard.jpg)
 
-## Gates
+## Good to know
 
-Caption sync (every line within 0.25 s of what Whisper hears), no overlapping or zero-length caption words, every
-line's audio contains all its words, -14 LUFS +- 0.5, true peak <= -1 dBTP, 20 to 62 s. The example passes all of
-them; the kit reproduces the approved voice track byte for byte.
+<details>
+<summary>Does it work on Linux and Windows?</summary>
 
-## Requirements
+It was made on a Mac, and that is where the full render is tested. On Linux the voice and caption steps run on every push, but nobody has tried the whole render there yet, so tell me if you do. Windows is untested.
 
-macOS or Linux, Node 20+, ffmpeg, Python 3.11+ (`numpy`, `soundfile`, `faster-whisper`), Chrome or Playwright's
-Chromium. An ElevenLabs API key only for voicing new lines.
+</details>
 
-## Licence
+<details>
+<summary>It stops with a <code>metadata_errors</code> error</summary>
 
-Code: MIT, except the files and designs listed in [LICENSE](LICENSE): the Social Champ brand assets, the Switch and
-Leo character designs (`switch.js`, `man.js`), the screen captures and the example reel belong to Social Champ, with a
-limited permission to download and render them to try the kit. Example audio: generated with elevenlabs.io on the free
-plan, for demonstration only.
+You have a newer `av` package than the speech library can use. Update the plugin, then run this in the Python environment you use for the kit:
+
+```bash
+pip install "av<19"
+```
+
+</details>
+
+<details>
+<summary>What does it check before I watch?</summary>
+
+Captions within 0.25 seconds of the voice, no overlapping captions, no missing words, loudness at -14 LUFS, no clipping, and a length of 20 to 62 seconds. [The full list](docs/whats-inside.md#gates).
+
+</details>
+
+<details>
+<summary>Who is Switch, really?</summary>
+
+Switch is the AI assistant inside Social Champ. In the app it is a chat panel, and only in the reels does it get the fur. [What it does](docs/who-is-switch.md).
+
+</details>
+
+## More
+
+[What is inside](docs/whats-inside.md) · [How the story works](plugins/character-reel/skills/character-reel/references/story.md) · [Directing the voices](plugins/character-reel/skills/character-reel/references/voice.md) · [What's new](CHANGELOG.md) · [Full size example](https://github.com/SameerKhan/character-reel-kit/releases/latest) · [All my Claude Code skills](https://www.sameerahmedkhan.com/claude-code-skills/)
+
+The code is MIT. The Social Champ brand, Switch, Leo and the example reel are not, and [LICENSE](LICENSE) says exactly which files. The scene is made up, and so are the people and numbers in it. The example voices were made with [elevenlabs.io](https://elevenlabs.io) (Eleven v3, default voices "Liam" and "Jessica") on the free plan, so they are only here to show you the kit and can't be reused.
